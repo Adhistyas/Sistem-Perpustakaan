@@ -94,7 +94,7 @@ composer install
 Salin file environment:
 
 ```bash
-cp env .env
+cp .env.example .env
 ```
 
 Kemudian sesuaikan konfigurasi database pada file `.env`:

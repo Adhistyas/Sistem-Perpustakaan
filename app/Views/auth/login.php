@@ -66,8 +66,7 @@
         <aside class="login-note">
             <p class="login-note-tag">Catatan</p>
             <p class="login-note-text">
-                Halaman ini memakai autentikasi sederhana khusus untuk keperluan
-                penilaian tugas kuliah. Gunakan kredensial berikut untuk masuk:
+                Gunakan kredensial berikut untuk masuk:
             </p>
             <div class="login-note-cred">
                 <div class="login-note-row">
@@ -81,7 +80,7 @@
             </div>
             <p class="login-note-text">
                 Kredensial ini didefinisikan langsung di <code>app/Controllers/Auth.php</code>
-                dan sengaja tidak disimpan di database.
+                dan sengaja tidak disimpan di database. 
             </p>
         </aside>
 
