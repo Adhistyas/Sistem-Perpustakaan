@@ -1,0 +1,598 @@
+/* =========================================================
+   Pustaka — tema NEO-BRUTALISM
+   Border tebal, bayangan keras (offset, tanpa blur),
+   warna flat kontras tinggi, tanpa gradient/rounded corner.
+   ========================================================= */
+
+:root {
+    --ink:      #111111;
+    --paper:    #F4F3EE;
+    --white:    #FFFFFF;
+
+    --yellow:   #FFDE59;
+    --pink:     #FF5CA8;
+    --blue:     #3D7DFF;
+    --green:    #7CFF7A;
+    --red:      #FF4B3E;
+    --purple:   #B98CFF;
+
+    --border-w: 3px;
+    --shadow-off: 5px;
+
+    --font-display: 'Archivo Black', 'Space Grotesk', sans-serif;
+    --font-body: 'Space Grotesk', -apple-system, sans-serif;
+    --font-mono: 'Space Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background: var(--paper);
+    background-image:
+        linear-gradient(var(--ink) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 500;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+/* grid halus di background: kurangi opasitas biar tidak ramai */
+body {
+    background-image:
+        linear-gradient(rgba(17,17,17,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17,17,17,0.05) 1px, transparent 1px);
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+}
+
+a { color: inherit; }
+
+/* ---------- Top bar ---------- */
+.pustaka-topbar {
+    background: var(--white);
+    border-bottom: var(--border-w) solid var(--ink);
+}
+
+.pustaka-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.pustaka-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.pustaka-brand-mark {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-w) solid var(--ink);
+    background: var(--yellow);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.pustaka-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.pustaka-brand-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+}
+
+.pustaka-brand-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: 0.65;
+}
+
+.pustaka-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pustaka-user-chip {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--paper);
+    border: var(--border-w) solid var(--ink);
+    padding: 6px 10px;
+}
+
+/* ---------- Main layout ---------- */
+.pustaka-main {
+    flex: 1;
+    padding-top: 40px;
+    padding-bottom: 60px;
+    max-width: 980px;
+}
+
+.pustaka-page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.pustaka-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: inline-block;
+    background: var(--pink);
+    border: 2px solid var(--ink);
+    padding: 2px 8px;
+}
+
+.pustaka-page-head h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.pustaka-search {
+    display: flex;
+    gap: 8px;
+}
+
+.pustaka-search .form-control {
+    width: 260px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.88rem;
+    border-radius: 0;
+    padding: 0.5rem 1.1rem;
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn:active {
+    transform: translate(var(--shadow-off), var(--shadow-off));
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.btn-brutal-primary,
+.btn-brass {
+    background: var(--yellow);
+    border-color: var(--ink);
+    color: var(--ink);
+}
+.btn-brutal-primary:hover, .btn-brutal-primary:focus,
+.btn-brass:hover, .btn-brass:focus {
+    background: var(--ink);
+    color: var(--yellow);
+}
+
+.btn-brutal-ghost,
+.btn-outline-ink {
+    background: var(--white);
+    border-color: var(--ink);
+    color: var(--ink);
+}
+.btn-brutal-ghost:hover, .btn-brutal-ghost:focus,
+.btn-outline-ink:hover, .btn-outline-ink:focus {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.btn-outline-hapus {
+    background: var(--white);
+    border-color: var(--ink);
+    color: var(--red);
+}
+.btn-outline-hapus:hover, .btn-outline-hapus:focus {
+    background: var(--red);
+    color: var(--white);
+}
+
+.btn-sm {
+    padding: 0.32rem 0.7rem;
+    font-size: 0.78rem;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+.btn-sm:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+/* ---------- Alerts / notifikasi ---------- */
+.alert {
+    border-radius: 0;
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--ink);
+    padding: 0.85rem 1.1rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.alert-sukses {
+    background: var(--green);
+    color: var(--ink);
+}
+
+.alert-gagal {
+    background: var(--red);
+    color: var(--white);
+}
+
+/* ---------- Kartu katalog (tabel) ---------- */
+.pustaka-catalog {
+    background: var(--white);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    overflow: hidden;
+}
+
+.pustaka-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pustaka-table thead th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    background: var(--yellow);
+    padding: 12px 16px;
+    border-bottom: var(--border-w) solid var(--ink);
+}
+
+.pustaka-table td {
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--ink);
+    vertical-align: middle;
+    font-size: 0.93rem;
+}
+
+.pustaka-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pustaka-table tbody tr:hover {
+    background: rgba(61, 125, 255, 0.08);
+}
+
+.col-status { width: 10px; padding: 0 !important; }
+.col-aksi { text-align: right; white-space: nowrap; }
+
+.status-tab {
+    display: block;
+    width: 8px;
+    height: 36px;
+    border: 2px solid var(--ink);
+    margin-left: 8px;
+}
+.status-tersedia { background: var(--green); }
+.status-rendah   { background: var(--yellow); }
+.status-habis    { background: var(--red); }
+
+.pustaka-judul {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    text-transform: none;
+    color: var(--ink);
+}
+
+.pustaka-penulis {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink);
+    opacity: 0.65;
+    margin-top: 3px;
+}
+
+.pustaka-isbn {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 2px 6px;
+}
+
+.stok-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    padding: 3px 9px;
+    border: 2px solid var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+.stok-tersedia { background: var(--green); color: var(--ink); }
+.stok-rendah   { background: var(--yellow); color: var(--ink); }
+.stok-habis    { background: var(--red); color: var(--white); }
+
+/* ---------- Empty state ---------- */
+.pustaka-empty {
+    background: var(--white);
+    border: var(--border-w) dashed var(--ink);
+    padding: 52px 24px;
+    text-align: center;
+}
+
+.pustaka-empty-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.pustaka-empty-desc {
+    color: var(--ink);
+    opacity: 0.7;
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+}
+
+/* ---------- Form card ---------- */
+.pustaka-card {
+    background: var(--white);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    padding: 28px;
+    max-width: 720px;
+}
+
+.form-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    border: var(--border-w) solid var(--ink);
+    border-radius: 0;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.94rem;
+    font-family: var(--font-body);
+    background: var(--white);
+    box-shadow: none;
+}
+
+.form-control:focus {
+    border-color: var(--ink);
+    outline: none;
+    box-shadow: 4px 4px 0 var(--blue);
+}
+
+.form-control.is-invalid {
+    border-color: var(--red);
+    box-shadow: 4px 4px 0 var(--red);
+}
+
+.pustaka-input-mono {
+    font-family: var(--font-mono);
+}
+
+.invalid-feedback {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.pustaka-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+}
+
+/* ---------- Footer ---------- */
+.pustaka-footer {
+    border-top: var(--border-w) solid var(--ink);
+    background: var(--white);
+    padding: 18px 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink);
+}
+
+.pustaka-footer .container {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.pustaka-footer-dot { opacity: 0.4; }
+
+/* =========================================================
+   LOGIN PAGE
+   ========================================================= */
+.login-body {
+    background: var(--paper);
+    background-image:
+        linear-gradient(rgba(17,17,17,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17,17,17,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.login-wrap {
+    width: 100%;
+    padding: 40px 16px;
+}
+
+.login-grid {
+    max-width: 880px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+}
+
+.login-card {
+    background: var(--white);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 36px;
+}
+
+.login-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--purple);
+    border: 2px solid var(--ink);
+    display: inline-block;
+    padding: 3px 8px;
+    margin-bottom: 14px;
+}
+
+.login-title {
+    font-size: 2.4rem;
+    margin: 0 0 8px;
+}
+
+.login-desc {
+    font-size: 0.92rem;
+    opacity: 0.7;
+    margin-bottom: 22px;
+}
+
+.login-submit {
+    width: 100%;
+    margin-top: 24px;
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+}
+
+.login-note {
+    background: var(--yellow);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-note-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--yellow);
+    display: inline-block;
+    padding: 4px 8px;
+    margin-bottom: 14px;
+    width: fit-content;
+}
+
+.login-note-text {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+.login-note-text code {
+    background: var(--white);
+    border: 1.5px solid var(--ink);
+    padding: 1px 5px;
+    font-family: var(--font-mono);
+    color: var(--ink);
+}
+
+.login-note-cred {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+}
+
+.login-note-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 5px 0;
+}
+.login-note-row + .login-note-row {
+    border-top: 1.5px dashed var(--ink);
+}
+.login-note-row code {
+    background: var(--yellow);
+    border: 1.5px solid var(--ink);
+    padding: 2px 6px;
+    font-weight: 700;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 720px) {
+    .login-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .pustaka-page-head { flex-direction: column; align-items: stretch; }
+    .pustaka-search { width: 100%; }
+    .pustaka-search .form-control { width: 100%; }
+    .pustaka-table thead { display: none; }
+    .pustaka-table, .pustaka-table tbody, .pustaka-table tr, .pustaka-table td {
+        display: block; width: 100%;
+    }
+    .pustaka-table tr { padding: 14px 0; border-bottom: 2px solid var(--ink); }
+    .col-status { display: none; }
+    .col-aksi { text-align: left; margin-top: 8px; }
+    .login-card, .login-note { padding: 22px; }
+}
